@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>口木 裕太郎 — kuchiki</title>
+<meta name="description" content="口木 裕太郎の個人サイト。合同会社Asmirai 代表社員。AI の開発とデータ分析、個人で作ったもの、経歴。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Shippori+Mincho:wght@400;600&family=Noto+Sans+JP:wght@300;400&family=Josefin+Sans:wght@200&family=IBM+Plex+Mono:wght@300&display=swap">
+<style>
+:root{
+  --ink:#111214; --mute:#9a9a9a; --line:#e5e5e5; --paper:#fff; --band:#f2f2f1;
+  --night:#0a0b0e; --card:#101116; --edge:#1f2127;
+  --brick:#b4533c; --indigo:#7f86b8; --gold:#c9a45c;
+  --serif:"Cormorant Garamond","Shippori Mincho",serif;
+  --mincho:"Shippori Mincho","Hiragino Mincho ProN",serif;
+  --sans:"Noto Sans JP","Hiragino Sans",sans-serif;
+  --mono:"IBM Plex Mono",monospace;
+  --nav:72px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav)}
+body{font-family:var(--sans);font-weight:300;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.label{font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--mute)}
+
+/* ナビ */
+.nav{position:fixed;inset:0 0 auto 0;height:var(--nav);z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 36px;background:rgba(246,246,245,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+/*logo*/.logo{font-family:var(--serif);font-style:italic;font-weight:400;font-size:31px;letter-spacing:.08em;color:#444}
+.logo b{font-weight:400;font-size:44px;color:#222;margin-right:1px}
+.nav ul{display:flex;gap:40px;list-style:none;position:absolute;left:50%;transform:translateX(-50%)}
+.nav li a{font-size:15px;font-weight:400;letter-spacing:.18em;color:#777;transition:color .25s}
+.nav li a:hover,.nav li a.on{color:var(--ink)}
+.pill{font-size:15px;font-weight:400;letter-spacing:.08em;color:#fff;background:#111;border-radius:99px;padding:10px 24px;transition:background .25s}
+.pill:hover{background:var(--brick)}
+
+/* 表紙 */
+.hero{margin-top:var(--nav);height:calc(100vh - var(--nav));min-height:620px;display:grid;grid-template-columns:1fr auto 1.35fr;position:relative;overflow:hidden;background:#15161a}
+.panel{position:relative;overflow:hidden;background-image:url(photo.jpg);background-repeat:no-repeat}
+.panel.l{background-size:430%;background-position:2% 22%;border-right:1px solid rgba(255,255,255,.85)}
+.panel.l::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,12,.08) 25%,rgba(12,9,9,.82))}
+.panel.c{aspect-ratio:3/4;height:100%;background-size:cover;background-position:center}
+.panel.r{background-size:520%;background-position:97% 40%;border-left:1px solid rgba(255,255,255,.85);display:flex;align-items:center;padding:28px 44px 28px 40px}
+.panel.r::before{content:"";position:absolute;inset:0;background:rgba(30,18,14,.18)}
+.who{position:absolute;left:52px;bottom:68px;z-index:3;color:#fff}
+.who .label{color:#fff;font-size:15px;font-weight:400;letter-spacing:.3em;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.who h1{font-family:var(--mincho);font-weight:400;font-size:clamp(46px,5.2vw,78px);letter-spacing:.04em;line-height:1.25;margin:10px 0 12px;text-shadow:0 2px 24px rgba(0,0,0,.55)}
+.who em{font-family:var(--serif);font-weight:400;font-size:26px;letter-spacing:.05em;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.75)}
+.btn{display:inline-block;margin-top:22px;border:1.5px solid #fff;background:rgba(0,0,0,.28);padding:15px 36px;font-size:15px;font-weight:400;letter-spacing:.24em;color:#fff;transition:.3s}
+.btn:hover{background:#fff;color:#111}
+.glass{position:relative;width:100%;max-width:680px;background:rgba(255,255,255,.7);backdrop-filter:blur(24px) saturate(1.25);-webkit-backdrop-filter:blur(24px) saturate(1.25);border:1px solid rgba(255,255,255,.75);border-radius:14px;padding:clamp(34px,3vw,56px) clamp(32px,3.2vw,60px) clamp(30px,2.6vw,46px);box-shadow:0 20px 60px rgba(0,0,0,.18)}
+.wordmark{font-family:"Josefin Sans",sans-serif;font-weight:200;font-size:clamp(40px,3vw,58px);letter-spacing:.3em;color:#2b2c3a;line-height:1}
+.tag{font-family:var(--serif);font-style:italic;font-size:clamp(21px,1.5vw,27px);color:#444;margin:16px 0 24px}
+.tag i{color:var(--brick)}
+.glass p{font-size:clamp(15.5px,1.05vw,19px);line-height:1.95;font-weight:400;color:#26282f;margin-bottom:16px}
+.coord{font-family:var(--mono);font-weight:400;font-size:14.5px;letter-spacing:.16em;color:#474f8c;margin-top:22px}
+.scroll{position:absolute;right:14px;bottom:60px;writing-mode:vertical-rl;font-size:13px;letter-spacing:.35em;color:#fff;z-index:3}
+
+/* 流れる帯 */
+.band{background:var(--band);border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:34px 0}
+.band div{display:inline-block;animation:slide 60s linear infinite}
+.band span{font-family:var(--serif);font-style:italic;font-weight:300;font-size:64px;color:#c9c8c5;margin:0 26px;transition:color .3s}
+.band span:nth-child(3n){font-style:normal;color:#8d8c89}
+.band span:nth-child(7n){color:var(--brick)}
+.band.jp span{font-family:var(--mincho);font-style:normal;font-size:52px;letter-spacing:.08em}
+.band.jp div{animation-direction:reverse;animation-duration:75s}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* 作ったもの */
+.works{max-width:1240px;margin:0 auto;padding:78px 32px 96px}
+.head{display:flex;align-items:baseline;gap:18px;margin-bottom:26px}
+.head h2{font-family:var(--serif);font-weight:400;font-size:46px;letter-spacing:.08em}
+.head a{margin-left:auto;transition:color .25s}.head a:hover{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 22px}
+.tile .cv{position:relative;aspect-ratio:16/10;overflow:hidden;background:#111}
+.tile svg{display:block;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.tile:hover svg{transform:scale(1.06)}
+.tile .k{position:absolute;left:10px;top:10px;font-size:10.5px;letter-spacing:.2em;color:#fff;background:rgba(0,0,0,.55);padding:3px 7px}
+.tile h3{font-weight:400;font-size:14px;letter-spacing:.12em;margin:14px 0 6px;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile p{font-size:13px;letter-spacing:.03em;line-height:1.7;color:#7d7d7d}
+
+/* 経歴 */
+.career{padding:70px 32px 110px}
+.career h2{font-family:var(--serif);font-weight:400;font-size:clamp(54px,6vw,84px);letter-spacing:.02em;line-height:1}
+.career .meta{display:flex;gap:18px;margin:18px 0 26px}
+.rows{border-top:1px solid var(--ink)}
+details{border-bottom:1px solid var(--line)}
+summary{display:grid;grid-template-columns:120px 1fr auto 32px;align-items:center;min-height:68px;cursor:pointer;list-style:none;transition:background .2s}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:#fafaf9}
+summary .y{font-family:var(--mono);font-size:13px;letter-spacing:.1em;color:#8f8f8f;padding-left:4px}
+summary .t{font-size:17px;font-weight:400}
+summary .c{font-size:11px;letter-spacing:.22em;color:#999}
+summary .p{text-align:right;color:#999;font-size:18px;transition:transform .3s}
+details[open] .p{transform:rotate(45deg)}
+details>p{padding:2px 32px 26px 120px;font-size:15.5px;line-height:1.95;color:#444;max-width:860px}
+
+/* リンク */
+.dark{background:var(--night);color:#fff;padding:70px 52px 0}
+.dark .label{color:#8a8d98}
+.links{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:22px 0 84px}
+.link{position:relative;border:1px solid var(--edge);background:var(--card);padding:20px 18px 18px;min-height:146px;display:flex;flex-direction:column;transition:border-color .3s,background .3s}
+.link:hover{border-color:#4a4d57;background:#14151b}
+.link strong{font-family:var(--serif);font-weight:600;font-size:42px;letter-spacing:.02em;margin:18px 0 auto}
+.link small{font-size:13.5px;letter-spacing:.05em;color:#9a9ca6;margin-top:22px}
+.link::after{content:"→";position:absolute;right:18px;bottom:16px;color:#777;transition:transform .3s,color .3s}
+.link:hover::after{transform:translateX(5px);color:#fff}
+.about{display:grid;grid-template-columns:minmax(0,713px) 1fr;gap:34px;align-items:center;margin-top:22px}
+.about canvas{width:100%;aspect-ratio:16/9;background:#0e0f14;border:1px solid var(--edge);display:block}
+.about .wordmark{color:#fff;font-size:48px}
+.about .tag{color:#a3a5ae;margin:16px 0 20px}
+.about p{font-size:16px;line-height:1.9;color:#d5d6dc;margin-bottom:14px}
+.about .coord{color:#a9b0e6}.about .coord a:hover{color:#fff}
+footer{padding:120px 0 44px}
+footer b{font-family:var(--serif);font-weight:300;font-size:25px;letter-spacing:.1em;color:#ddd;display:block;margin-bottom:12px}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1000px){
+  .nav ul{display:none}
+  .hero{height:auto;grid-template-columns:1fr}
+  .panel.l{display:none}
+  .panel.c{height:auto;width:100%}
+  .panel.r{padding:26px 18px;border-left:0}
+  .who{left:22px;top:calc(100vw*4/3 - 250px);bottom:auto}
+  .scroll{display:none}
+  .glass{padding:30px 26px;max-width:none}
+  .wordmark{font-size:32px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .band span{font-size:42px}.band.jp span{font-size:34px}
+  .career{padding:56px 18px 80px}
+  summary{grid-template-columns:84px 1fr 24px}summary .c{display:none}
+  details>p{padding-left:84px}
+  .dark{padding:56px 18px 0}
+  .links,.about{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.band div{animation:none}.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="#top"><b>K</b>uchiki</a>
+  <ul>
+    <li><a href="#top" class="on">TOP</a></li>
+    <li><a href="#works">WORKS</a></li>
+    <li><a href="#career">CAREER</a></li>
+    <li><a href="#links">LINKS</a></li>
+    <li><a href="#about">ASMIRAI</a></li>
+  </ul>
+  <a class="pill" href="https://github.com/ykuchiki" target="_blank" rel="noopener">GitHub</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="panel l"></div>
+  <div class="panel c" role="img" aria-label="建物の前に立つ口木 裕太郎"></div>
+  <div class="panel r">
+    <div class="glass">
+      <div class="wordmark">KUCHIKI</div>
+      <p class="tag"><i>E</i>ngineer, <i>R</i>esearcher &amp; <i>F</i>ounder in <i>K</i>umamoto</p>
+      <p>合同会社Asmirai の代表社員です。熊本で、AI の開発とデータ分析を仕事にしています。</p>
+      <p>熊本大学の大学院では、グラフニューラルネットワークで犯罪の発生を予測する研究をしました。2026 年 3 月に修士課程を修了しています。</p>
+      <p>仕事の外でも、気になったものを作って GitHub と Qiita に出しています。</p>
+      <div class="coord">KUMAMOTO · 32.8032°N 130.7079°E</div>
+    </div>
+  </div>
+  <div class="who">
+    <span class="label">Asmirai — Kumamoto</span>
+    <h1>口木 裕太郎</h1>
+    <em>‘data, models and things that move’</em><br>
+    <a class="btn" href="#works">WORKS →</a>
+  </div>
+  <span class="scroll">SCROLL</span>
+</header>
+
+<div class="band" aria-hidden="true"><div id="band1"></div></div>
+
+<section class="works" id="works">
+  <div class="head rv">
+    <h2>Works</h2><span class="label" id="count"></span>
+    <a class="label" href="https://github.com/ykuchiki?tab=repositories" target="_blank" rel="noopener">GitHub で見る →</a>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<div class="band jp" aria-hidden="true"><div id="band2"></div></div>
+
+<section class="career" id="career">
+  <h2 class="rv">Career</h2>
+  <div class="meta rv"><span class="label" id="ccount"></span><span class="label">2019 — 2027</span></div>
+  <div class="rows" id="rows"></div>
+</section>
+
+<section class="dark" id="links">
+  <span class="label">Links</span>
+  <div class="links">
+    <a class="link rv" href="https://x.com/p_r_ogram" target="_blank" rel="noopener"><span class="label">News</span><strong>X</strong><small>@p_r_ogram</small></a>
+    <a class="link rv" href="https://github.com/ykuchiki" target="_blank" rel="noopener"><span class="label">Code</span><strong>GitHub</strong><small>github.com/ykuchiki</small></a>
+    <a class="link rv" href="https://qiita.com/ykuchiki" target="_blank" rel="noopener"><span class="label">Articles</span><strong>Qiita</strong><small>qiita.com/ykuchiki</small></a>
+    <a class="link rv" href="https://asmirai.net" target="_blank" rel="noopener"><span class="label">Company</span><strong>Asmirai</strong><small>asmirai.net</small></a>
+  </div>
+
+  <span class="label" id="about">Company — 合同会社Asmirai</span>
+  <div class="about">
+    <canvas id="net" aria-hidden="true"></canvas>
+    <div class="rv">
+      <div class="wordmark">ASMIRAI</div>
+      <p class="tag">data-driven, from Kumamoto</p>
+      <p>合同会社Asmirai は、2025 年 6 月に熊本で設立した会社です。</p>
+      <p>AI の開発とデータ分析を、要件定義から引き受けています。</p>
+      <div class="coord"><a href="https://asmirai.net" target="_blank" rel="noopener">ASMIRAI.NET →</a></div>
+    </div>
+  </div>
+
+  <footer>
+    <b>kuchiki</b>
+    <span class="label">© 2026 口木 裕太郎 — Asmirai</span>
+  </footer>
+</section>
+
+<script>
+/* ── 中身 ───────────────────────────── */
+const GH = 'https://github.com/';
+const WORKS = [
+  ['JOULE','手元の AI が 1 回答えるたびに使った電力量を測る','MAC','volt','ykuchiki/joule',['#07080a','#ffd60a','#4cc2ff']],
+  ['KNOCK UNLOCK','机を決まったリズムで叩くと、Mac のロックが外れる','MAC','knock','ykuchiki/knock-unlock',['#15171d','#e8e3d8','#d9805f']],
+  ['雪玉','雪玉を投げて合体させるブラウザのゲーム','GAME','snow','https://ykuchiki.github.io/snowball/',['#0f1622','#eef3f9','#f2c14e']],
+  ['EDINET M&A LEDGER','有価証券報告書から M&A の台帳を作る','DATA','table','Asmirai/edinet-ma-ledger',['#10261f','#7fd1a5','#e8c46a']],
+  ['PRDIFF','PR の差分を Claude Code の解説つきで読む','TOOL','diff','Asmirai/prdiff',['#14161c','#5fbf7a','#e06c6c']],
+  ['GMAIL MCP','AI エージェントが Gmail を読み書きする','MCP','mail','ykuchiki/gmail-mcp',['#f3ece4','#b4533c','#2b2c3a']],
+  ['TODO TO GOOGLE CALENDAR','Obsidian の Todo をカレンダーに同期','PLUGIN','cal','ykuchiki/todo-to-google-calendar',['#2a2140','#c9b6ff','#ffd27a']],
+];
+const CAREER = [
+  ['2027.01','熊本大学で講義（予定）','TALK','熊本大学の学生に向けて、90 分の講義をします。題は「AI時代における学生起業の実践知」です。'],
+  ['2026.12','Startup Weekend 熊本 vol.19 でコーチ','TALK','熊本大学で開かれる起業体験のイベントです。2 日目のコーチングを担当します。'],
+  ['2026.10','中小機構の学生起業セミナーに登壇','TALK','くまもと大学連携インキュベータで開かれた、学生起業セミナーのパネルディスカッションに出ました。'],
+  ['2026.03','熊本大学大学院 修士課程を修了','SCHOOL','自然科学教育部 情報電気工学専攻。研究は、グラフニューラルネットワークによる犯罪予測です。空間と時間の関係を異種グラフで表すモデル ET-STGNN を作りました。'],
+  ['2025.06','合同会社Asmirai を設立','COMPANY','2025 年 6 月 19 日に設立し、代表社員になりました。'],
+  ['2024.08','個人事業を開業','COMPANY','フリーランスの Web エンジニアとして仕事を始めました。屋号は Asmirai です。'],
+  ['2019.04','熊本大学 工学部に入学','SCHOOL','情報電気工学科。2023 年 3 月に卒業し、同じ年の 4 月に大学院へ進みました。'],
+];
+const BAND1 = ['Python','TypeScript','PyTorch','GNN','Whisper','BigQuery','Neo4j','RAG','React','GCP','SQL','Docker'];
+const BAND2 = ['異常検知','音声認識','知識グラフ','時系列','要件定義','データ基盤','グラフ','予測'];
+
+/* ── 表紙の絵を作る ─────────────────── */
+function rng(s){return()=>(s=Math.imul(s^s>>>15,2246822507)^Math.imul(s^s>>>13,3266489909),((s^=s>>>16)>>>0)/4294967296)}
+const R=(x,y,w,h,f,o=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" opacity="${o}"/>`;
+const C=(x,y,r,f,o=1,s='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" opacity="${o}" ${s}/>`;
+const L=(a,b,c,d,s,w=.6,o=1)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${s}" stroke-width="${w}" opacity="${o}"/>`;
+const ART={
+  volt:(r,f,a)=>{let s='',p='M0 100';for(let i=0;i<=32;i++){const y=74-(i>8&&i<27?30+r()*14:4+r()*5);p+=`L${i*5} ${y}`}s+=`<path d="${p}L160 100Z" fill="${a}" opacity=".28"/><path d="${p.replace('M0 100L','M')}" fill="none" stroke="${f}" stroke-width="1.6" stroke-linejoin="round"/>`;return s+`<text x="12" y="34" font-size="24" font-weight="200" fill="${f}" font-family="sans-serif">446</text><text x="56" y="34" font-size="9" fill="${f}" font-family="monospace">J</text>`},
+  knock:(r,f,a)=>{let s=L(10,50,150,50,f,.4,.35);[22,36,64,78,92,126].forEach((x,i)=>{const h=i%3==2?34:22;s+=`<path d="M${x} 50l2-${h}l3 ${h+h*.6}l3-${h*.9}l3 ${h*.4}l2-${h*.1}" fill="none" stroke="${i%3==2?a:f}" stroke-width="1.4" stroke-linejoin="round"/>`+C(x+2,84,2.2,i%3==2?a:f,.9)});return s},
+  snow:(r,f,a)=>{let s=`<path d="M0 86L160 70V100H0Z" fill="${f}" opacity=".16"/>`+`<path d="M14 60Q60 4 112 52" fill="none" stroke="${f}" stroke-width=".7" stroke-dasharray="2 3" opacity=".6"/>`;[[112,58,9],[128,60,12],[146,56,7],[92,70,6],[40,76,5]].forEach(([x,y,q],i)=>s+=C(x,y,q,i==1?a:f)+C(x-q*.3,y-q*.15,q*.12,'#223')+C(x+q*.3,y-q*.15,q*.12,'#223'));for(let i=0;i<14;i++)s+=C(r()*160,r()*60,.7,f,.5);return s},
+  table:(r,f,a)=>{let s='';for(let y=0;y<7;y++)for(let x=0;x<5;x++)s+=R(14+x*27,14+y*11,[30,18,22,14,20][x]*.8,3,y==0?a:f,y==0?1:.25+r()*.6);return s+L(14,21,146,21,a,.4)},
+  diff:(r,f,a)=>{let s='';for(let y=0;y<11;y++){const k=r(),c=k<.3?f:k<.5?a:'#8a8f9c';s+=R(12,10+y*7.4,136,5.6,c,k<.5?.16:0)+R(18,11.5+y*7.4,20+r()*100,2.4,c,k<.5?.95:.35)}return s},
+  mail:(r,f,a)=>R(40,26,80,50,'#fff')+`<path d="M40 26l40 28 40-28" fill="none" stroke="${f}" stroke-width="1.6"/>`+R(40,26,80,50,'none')+C(122,26,7,f)+`<text x="122" y="28.6" font-size="7" fill="#fff" text-anchor="middle" font-family="sans-serif">5</text>`+L(52,62,90,62,a,1,.25)+L(52,68,76,68,a,1,.25),
+  wave:(r,f,a)=>{let s='';for(let i=0;i<46;i++){const h=6+Math.abs(Math.sin(i*.42)*30*Math.cos(i*.11))+r()*10;s+=R(12+i*3,50-h/2,1.4,h,i%9<5?f:a,.9)}return s},
+  scatter:(r,f,a)=>{let s='';[[48,42,f],[104,36,a],[84,70,'#7aa76a'],[124,68,'#9a7ac0']].forEach(([cx,cy,c])=>{for(let i=0;i<34;i++){const t=r()*6.28,d=r()*r()*24;s+=C(cx+Math.cos(t)*d,cy+Math.sin(t)*d*.8,1.3,c,.75)}});return s},
+  cal:(r,f,a)=>{let s='';for(let y=0;y<4;y++)for(let x=0;x<7;x++){const k=r();s+=R(20+x*17.6,18+y*17,15,14,k<.22?a:f,k<.22?1:.13+k*.2)}return s},
+  agents:(r,f,a)=>{let s=`<path d="M20 20h54v28H20zM74 20h66v60H20V48" fill="none" stroke="${a}" stroke-width=".7" opacity=".45"/>`+C(108,56,26,f,.18)+C(108,56,14,f,.35)+C(108,56,5,f);for(let i=0;i<9;i++){const x=26+r()*60,y=26+r()*48;s+=C(x,y,2.2,a)+L(x,y,x-6-r()*8,y-3+r()*6,a,.5,.5)}return s},
+  blocks:(r,f,a)=>{let s='';for(let y=0;y<7;y++)for(let x=0;x<12;x++){const fire=y<5&&x>3&&x<8&&r()<.5+(y/9);s+=R(8+x*12,8+y*12,11.4,11.4,y>4?f:fire?a:'#2c3a2c',y>4?.5+r()*.5:fire?.6+r()*.4:.5)}return s},
+  fruit:(r,f,a)=>{let s='';[[40,74,20,f],[76,80,14,a],[104,70,24,'#e2574c'],[134,82,11,'#f2c94c'],[60,46,10,'#bb6bd9'],[88,48,8,a],[126,48,9,f]].forEach(([x,y,q,c])=>s+=C(x,y,q,c)+C(x-q*.3,y-q*.3,q*.22,'#fff',.5));return s+L(84,8,84,34,'#c9a36a',.6,.8)},
+  rings:(r,f,a)=>{let s='';for(let i=9;i>0;i--)s+=C(80+Math.sin(i)*3,50+Math.cos(i*1.3)*2,i*6.2,'none',.2+i*.06,`stroke="${i%3?f:a}" stroke-width=".7"`);return s+C(80,50,2.4,a)},
+  frames:(r,f,a)=>{let s='';for(let i=0;i<5;i++){s+=R(10+i*29,30,25,40,i==3?a:f,i==3?.9:.14+i*.03)+R(12+i*29,26,3,2,f,.4)+R(12+i*29,72,3,2,f,.4)}return s+L(10,84,150,84,f,.5,.4)+R(97,82.5,25,3,a)},
+  bars:(r,f,a)=>{let s='';for(let i=0;i<34;i++){const h=8+r()*56*Math.sin((i+1)/35*3.14);s+=R(13+i*4,82-h,2.6,h,i%5?f:a,.9)}return s},
+  shift:(r,f,a)=>{let s='';for(let y=0;y<6;y++){let x=14;while(x<140){const w=10+r()*30;if(r()<.72)s+=R(x,16+y*12,Math.min(w,146-x),8,r()<.25?a:f,.5+r()*.5);x+=w+3}}return s},
+  go:(r,f,a)=>{let s='';for(let i=0;i<10;i++)s+=L(17+i*14,8,17+i*14,92,f,.35,.55)+(i<7?L(17,8+i*14,143,8+i*14,f,.35,.55):'');[[4,3,0],[5,3,1],[5,4,0],[6,5,0],[4,4,1],[3,2,0],[6,4,1],[7,6,0],[3,3,1],[5,2,1]].forEach(([x,y,w])=>s+=C(17+x*14,8+y*14,5.6,w?a:f));return s},
+  field:(r,f,a)=>{let s=C(128,24,10,a,.9);for(let i=0;i<8;i++)s+=`<path d="M${-20+i*10} 100 Q80 ${46+i*2} ${70+i*18} 44" fill="none" stroke="${f}" stroke-width="${1.2+i*.25}" opacity="${.35+i*.07}"/>`;return s},
+};
+const esc=s=>s.replace(/&/g,'&amp;');
+document.getElementById('grid').innerHTML=WORKS.map(([t,d,k,art,repo,[bg,f,a]],i)=>
+  `<a class="tile rv" href="${repo.startsWith('http')?repo:GH+repo}" target="_blank" rel="noopener" style="transition-delay:${i%5*60}ms">
+    <div class="cv"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(t)}">${R(0,0,160,100,bg)}${ART[art](rng(i*97+11),f,a)}</svg><span class="k">${k}</span></div>
+    <h3>${esc(t)}</h3><p>${d}</p></a>`).join('');
+document.getElementById('count').textContent=WORKS.length+' TITLES';
+
+document.getElementById('rows').innerHTML=CAREER.map(([y,t,c,d])=>
+  `<details><summary><span class="y">${y}</span><span class="t">${t}</span><span class="c">${c}</span><span class="p">+</span></summary><p>${d}</p></details>`).join('');
+document.getElementById('ccount').textContent=CAREER.length+' ENTRIES';
+
+const fill=(id,a)=>document.getElementById(id).innerHTML=(a.map(w=>`<span>${w}</span>`).join('')).repeat(4);
+fill('band1',BAND1);fill('band2',BAND2);
+
+/* ── 動き ───────────────────────────── */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+
+const navs=[...document.querySelectorAll('.nav li a')];
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navs.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['top','works','career','links','about'].forEach(id=>spy.observe(document.getElementById(id)));
+
+/* グラフ（点と辺）のアニメーション */
+(()=>{
+  const cv=document.getElementById('net'),g=cv.getContext('2d'),r=rng(7);
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let W,H,P=[],on=false;
+  const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)};
+  size();addEventListener('resize',size);
+  for(let i=0;i<54;i++)P.push({x:r(),y:r(),vx:(r()-.5)*.0006,vy:(r()-.5)*.0006,k:r()<.14});
+  const draw=()=>{
+    g.clearRect(0,0,W,H);
+    for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>1)p.vx*=-1;if(p.y<0||p.y>1)p.vy*=-1}
+    for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){
+      const a=P[i],b=P[j],d=Math.hypot((a.x-b.x)*W,(a.y-b.y)*H);
+      if(d<W*.17){g.strokeStyle=(a.k||b.k)?`rgba(201,120,92,${.7*(1-d/(W*.17))})`:`rgba(190,196,220,${.32*(1-d/(W*.17))})`;g.lineWidth=.7;g.beginPath();g.moveTo(a.x*W,a.y*H);g.lineTo(b.x*W,b.y*H);g.stroke()}
+    }
+    for(const p of P){g.fillStyle=p.k?'#d9805f':'#cfd3e6';g.beginPath();g.arc(p.x*W,p.y*H,p.k?3.2:1.8,0,6.3);g.fill()}
+    if(on&&!still)requestAnimationFrame(draw);
+  };
+  new IntersectionObserver(([e])=>{const was=on;on=e.isIntersecting;if(on&&!was)draw()}).observe(cv);
+  draw();
+})();
+</script>
+</body>
+</html>
